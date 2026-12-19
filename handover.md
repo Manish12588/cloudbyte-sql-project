@@ -1,6 +1,6 @@
 # CloudByte handover
 
-The eleven tables of `cloudbyte`, one heading each, in the order `schema.sql` declares them: every column, what it holds, and the query that proved it. I hold half __, and map the three tables both halves share and my own four; the other half's four carry their heading and one line that names their half.
+The eleven tables of `cloudbyte`, one heading each, in the order `schema.sql` declares them: every column, what it holds, and the query that proved it. I hold half B, and map the three tables both halves share and my own four; the other half's four carry their heading and one line that names their half.
 
 ## staff
 
