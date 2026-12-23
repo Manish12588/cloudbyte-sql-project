@@ -22,3 +22,11 @@ UPDATE tickets SET customer_ref = 1 WHERE customer_ref = 41;
 UPDATE portal_hits SET customer_ref = 1 WHERE customer_ref = 41;
 DELETE FROM customers WHERE customer_id = 41;
 COMMIT;
+
+BEGIN;
+UPDATE portal_hits SET contact_ref = 760 WHERE contact_ref = 759;
+UPDATE portal_hits SET contact_ref = 785 WHERE contact_ref = 786;
+UPDATE portal_hits SET contact_ref = 733 WHERE contact_ref = 734;
+UPDATE portal_hits SET contact_ref = 714 WHERE contact_ref = 715;
+UPDATE portal_hits SET contact_ref = 766 WHERE contact_ref = 767;
+DELETE FROM contacts WHERE contact_id IN (759, 786, 734, 715, 767);
