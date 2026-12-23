@@ -156,6 +156,7 @@ Result:
 
 ## Corrections
 
-| Fault                                         | Finding query                                                                                                          | Count | Check result |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----- | ------------ |
-| Berlin written three ways in `customers.city` | `SELECT count(*) AS rows_to_fix FROM customers WHERE lower(btrim(city)) IN ('berlin', 'berlín') AND city <> 'Berlin';` | 3     | 0            |
+| Fault                                                                                                    | Finding query                                                                                                          | Count | Check result |
+| -------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----- | ------------ |
+| Berlin written three ways in `customers.city`                                                            | `SELECT count(*) AS rows_to_fix FROM customers WHERE lower(btrim(city)) IN ('berlin', 'berlín') AND city <> 'Berlin';` | 3     | 0            |
+| 103 closed tickets had no `resolved_minutes`, though their `opened_at` and `closed_at` give the duration | `SELECT count(*) AS rows_to_fix FROM tickets WHERE closed_at IS NOT NULL AND resolved_minutes IS NULL;`                | 103   | 0            |
