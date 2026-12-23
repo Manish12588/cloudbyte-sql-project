@@ -7,3 +7,8 @@ COMMIT;
 BEGIN;
 UPDATE tickets SET resolved_minutes = floor(extract(epoch FROM closed_at - opened_at) / 60) WHERE closed_at IS NOT NULL AND resolved_minutes IS NULL;
 COMMIT;
+
+-- Tickets closed before they opened
+BEGIN;
+UPDATE tickets SET closed_at = opened_at + resolved_minutes * interval '1 minute' WHERE closed_at < opened_at;
+COMMIT;
