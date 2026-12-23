@@ -12,3 +12,13 @@ COMMIT;
 BEGIN;
 UPDATE tickets SET closed_at = opened_at + resolved_minutes * interval '1 minute' WHERE closed_at < opened_at;
 COMMIT;
+
+-- Acme GmbH listed twice in customers: references moved from copy 41 to 1, copy deleted
+BEGIN;
+UPDATE instances SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE invoices SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE contacts SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE tickets SET customer_ref = 1 WHERE customer_ref = 41;
+UPDATE portal_hits SET customer_ref = 1 WHERE customer_ref = 41;
+DELETE FROM customers WHERE customer_id = 41;
+COMMIT;
