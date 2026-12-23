@@ -30,3 +30,16 @@ UPDATE portal_hits SET contact_ref = 733 WHERE contact_ref = 734;
 UPDATE portal_hits SET contact_ref = 714 WHERE contact_ref = 715;
 UPDATE portal_hits SET contact_ref = 766 WHERE contact_ref = 767;
 DELETE FROM contacts WHERE contact_id IN (759, 786, 734, 715, 767);
+
+--Remove Test Accounts
+BEGIN;
+DELETE FROM usage_daily WHERE instance_id IN (SELECT instance_id FROM instances WHERE customer_ref IN (42,43));
+DELETE FROM invoice_lines WHERE invoice_id IN (SELECT invoice_id FROM invoices WHERE customer_ref IN (42,43));
+DELETE FROM ticket_notes WHERE ticket_id IN (SELECT ticket_id FROM tickets WHERE customer_ref IN (42,43));
+DELETE FROM instances WHERE customer_ref IN (42,43);
+DELETE FROM invoices WHERE customer_ref IN (42,43);
+DELETE FROM contacts WHERE customer_ref IN (42,43);
+DELETE FROM tickets WHERE customer_ref IN (42,43);
+DELETE FROM portal_hits WHERE customer_ref IN (42,43);
+DELETE FROM customers WHERE customer_id IN (42,43);
+COMMIT;
