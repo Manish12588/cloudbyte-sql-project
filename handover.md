@@ -153,3 +153,9 @@ Result:
       3921 |           44
 (2 rows)
 ```
+
+## Corrections
+
+| Fault                                         | Finding query                                                                                                          | Count | Check result |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ----- | ------------ |
+| Berlin written three ways in `customers.city` | `SELECT count(*) AS rows_to_fix FROM customers WHERE lower(btrim(city)) IN ('berlin', 'berlín') AND city <> 'Berlin';` | 3     | 0            |
