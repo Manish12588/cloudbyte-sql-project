@@ -23,6 +23,7 @@ UPDATE portal_hits SET customer_ref = 1 WHERE customer_ref = 41;
 DELETE FROM customers WHERE customer_id = 41;
 COMMIT;
 
+-- Remove row Loaded twice
 BEGIN;
 UPDATE portal_hits SET contact_ref = 760 WHERE contact_ref = 759;
 UPDATE portal_hits SET contact_ref = 785 WHERE contact_ref = 786;
